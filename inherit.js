@@ -25,7 +25,7 @@
 
   function render(r, input) {
     if (!r.ok) {
-      OUT.innerHTML = '<div class="warn"><b>الحالة دي مش مدعومة في النسخة الأولى.</b> ' + r.message +
+      OUT.innerHTML = '<div class="warn"><b>' + (r.title || 'الحالة دي مش مدعومة في النسخة الأولى.') + '</b> ' + r.message +
         ' <a href="#case">ابعتها لي على واتساب</a> وأقرأها بأوراقها.</div>';
       return;
     }
@@ -99,8 +99,8 @@
     { n: '٤ب المنبرية', in: { wives: 1, daughters: 2, father: 1, mother: 1, estate: 2700000 }, asl: 24, awl: 27, amt: { wife: 300000, daughter: 1600000, father: 400000, mother: 400000 } },
     { n: '٥أ زوج وأبوان (العمريتان)', in: { husband: 1, father: 1, mother: 1, estate: 600000 }, asl: 6, awl: 0, amt: { husband: 300000, mother: 100000, father: 200000 } },
     { n: '٥ب زوجة وأبوان (العمريتان)', in: { wives: 1, father: 1, mother: 1, estate: 600000 }, asl: 4, awl: 0, amt: { wife: 150000, mother: 150000, father: 300000 } },
-    { n: '٥ج زوج وأبوان وأخ محجوب (الأم سدس)', in: { husband: 1, father: 1, mother: 1, fullBrothers: 1, estate: 600000 }, asl: 6, awl: 0, amt: { husband: 300000, mother: 100000, father: 200000 } },
-    { n: '٥د زوجة وأبوان وأخت محجوبة (الأم سدس)', in: { wives: 1, father: 1, mother: 1, fullSisters: 1, estate: 600000 }, asl: 12, awl: 0, amt: { wife: 150000, mother: 100000, father: 350000 } }
+    { n: '٥ج زوج وأبوان وأخوان محجوبان (الأم سدس)', in: { husband: 1, father: 1, mother: 1, fullBrothers: 2, estate: 600000 }, asl: 6, awl: 0, amt: { husband: 300000, mother: 100000, father: 200000 } },
+    { n: '٥د زوجة وأبوان وأختان محجوبتان (الأم سدس)', in: { wives: 1, father: 1, mother: 1, fullSisters: 2, estate: 600000 }, asl: 12, awl: 0, amt: { wife: 150000, mother: 100000, father: 350000 } }
   ];
   var tb = document.getElementById('h-test');
   if (tb) tb.addEventListener('click', function () {
