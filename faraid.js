@@ -93,24 +93,12 @@
     /* الأم (م١٤) */
     if (h.mother) {
       var motherFrac, motherNote;
-      /* زوج/زوجة + أب + أم + أخ أو أخت واحد: النص (م١٤: «والأب فقط») لا يحسمها، فلا يحسبها الحاسب */
-      if (spousePresent && h.father && !hasChild && rawSiblings === 1) {
-        return {
-          ok: false,
-          reason: 'art14-single-sibling',
-          title: 'هذه الحالة لا يحسمها النص.',
-          message: 'نص المادة ١٤ لا يحسم حالة زوج أو زوجة مع الأب والأم وأخ أو أخت واحد، فلا يعطيك الحاسب رقمًا فيها. تحتاج إلى محامٍ يقرأ الأوراق.',
-          details: { heirs: h }
-        };
-      }
-      /* شرط ثلث الباقي (العمريتان/الغراء): زوج أو زوجة + أب + أم،
-         ولا فرع وارث، ولا اثنان فأكثر من الإخوة والأخوات (ولو كانوا محجوبين، م١٤ وم٢٣):
-         أخ أو أخت واحد لا ينقل الأم إلى السدس. */
       var gharra = spousePresent && h.father && !hasChild && rawSiblings < 2;
       if (gharra) {
         var spouseFrac = h.husband ? (hasChild ? F(1, 4) : F(1, 2)) : (hasChild ? F(1, 8) : F(1, 4));
         motherFrac = mul(sub(F(1, 1), spouseFrac), F(1, 3));
         motherNote = 'ثلث الباقي بعد فرض الزوج (مسألة الغراء)';
+        if (rawSiblings === 1) motherNote += '؛ الأخ أو الأخت الواحد محجوب بالأب (م١٧) فلا أثر له على نصيب الأم، وتأخذ ثلث الباقي (م١٤)';
       } else if (hasChild || rawSiblings >= 2) {
         motherFrac = F(1, 6);
         motherNote = hasChild ? 'السدس لوجود الفرع الوارث'
