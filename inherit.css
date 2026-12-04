@@ -42,3 +42,6 @@
  .rtab td.arts::before{display:block;margin-bottom:2px}
  .rtab-wrap,.tst-wrap{border:0;background:transparent;overflow:visible}
 }
+
+/* صفحة الحاسب: إخفاء زر واتساب العائم حتى لا يغطي الحقول */
+.wafab{display:none!important}
