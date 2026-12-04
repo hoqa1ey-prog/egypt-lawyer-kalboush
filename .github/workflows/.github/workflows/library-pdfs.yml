@@ -1,0 +1,43 @@
+name: library-pdfs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify each PDF
+        run: |
+          set -euo pipefail
+          mkdir -p library/files
+          fetch() {
+            path="$1"; url="$2"; want="$3"
+            echo "fetching $path"
+            curl -fsSL --retry 3 --retry-delay 5 --max-time 240 -A "Mozilla/5.0" -o "$path" "$url"
+            got=$(stat -c%s "$path")
+            if [ "$got" != "$want" ]; then
+              echo "SIZE MISMATCH $path: got $got want $want" >&2
+              exit 1
+            fi
+            head -c 5 "$path" | grep -q '%PDF' || { echo "NOT A PDF $path" >&2; exit 1; }
+            echo "OK $path $got bytes"
+          }
+          fetch library/files/constitution-2014-amended-2019.pdf 'https://www.presidency.eg/media/46122/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%AC%D9%85%D9%87%D9%88%D8%B1%D9%8A%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019.pdf' 2051761
+          fetch library/files/civil-code-131-1948.pdf 'https://eta.gov.eg/sites/default/files/2024-10/law-131-1948.pdf' 851387
+          fetch library/files/rent-law-164-2025.pdf 'https://projects.sharkia.gov.eg/legislations/file/171' 157357
+          fetch library/files/labour-law-14-2025.pdf 'https://eta.gov.eg/sites/default/files/2026-03/law.no_.14.of_.2025.pdf' 511205
+          fetch library/files/investment-law-72-2017.pdf 'https://eta.gov.eg/sites/default/files/2024-10/law-72-2017.pdf' 266324
+      - name: Commit the PDFs
+        run: |
+          set -euo pipefail
+          git config user.name "library-bot"
+          git config user.email "library-bot@users.noreply.github.com"
+          git add library/files
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "add library pdfs (verified by size)"
+            git push
+          fi
