@@ -43,3 +43,5 @@
 .tb input{width:100%;min-width:0;box-sizing:border-box}
 .libpg,.libhero{overflow-x:hidden}
 .lb .bd{min-width:0;overflow-wrap:anywhere}
+
+.rel{margin-top:8px;font-size:14px;line-height:2}.rel b{color:var(--deep);margin-inline-end:4px}.rel a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;white-space:normal}.rel small{color:#5c6b6a}.rel .sep{color:#9aa}
