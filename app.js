@@ -57,6 +57,7 @@
     $$("[data-tel]").forEach(function(e){e.href="tel:"+S.phone});
     $$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+S.whatsapp});
     var u=$("[data-updated]");if(u&&window.LIB_UPDATED)u.textContent=fmtDate(window.LIB_UPDATED);
+    if(!$('link[rel="icon"]')){var ic=document.createElement("link");ic.rel="icon";ic.type="image/svg+xml";ic.href="favicon.svg";document.head.appendChild(ic);}
   });
 
   /* hero 3D tilt + live chips */
