@@ -62,7 +62,7 @@ h2.t+p.sub{margin:0 0 18px;color:var(--mut);font-size:15px}
 .cnt{font-size:13px;color:var(--mut);margin:10px 2px 6px}
 .rs{background:none;border:0;color:var(--coral2);font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline}
 /* shelf */
-.shelf{list-style:none;margin:0;padding:0;position:relative}
+.shelf{list-style:none;margin:0;padding:0;position:relative;padding-bottom:64px}
 .yr{position:sticky;top:58px;z-index:3;margin:14px 0 6px;padding-inline-start:0}
 .yr span{display:inline-block;background:var(--deep);color:#fff;font-weight:700;font-size:13px;padding:1px 14px;border-radius:99px}
 .hd.off~main .yr{top:0}
@@ -98,7 +98,7 @@ details.card summary{cursor:pointer;font-weight:600}
 .cta h2{margin:0 0 6px}.cta p{color:#c9dcda;margin:0 0 16px}
 .cf{display:grid;gap:10px;max-width:460px;margin:12px auto}.cf select,.cf input,.cf textarea{padding:11px;border-radius:11px;border:1px solid #2d6b6b;font:inherit;font-size:16px;width:100%;background:#fff;color:var(--ink)}
 .ft{background:#071a1c;color:#9fb8b6;padding:24px 18px 80px;font-size:13px;text-align:center;line-height:2}.ft a{color:#cfe6e3}
-.wafab{position:fixed;opacity:.96;bottom:14px;inset-inline-start:14px;background:#1fb858;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:15}
+.wafab{position:fixed;opacity:.96;bottom:16px;inset-inline-start:14px;background:#1fb858;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:15}
 /* mobile */
 @media(max-width:760px){
  body{font-size:16px}
@@ -115,7 +115,9 @@ details.card summary{cursor:pointer;font-weight:600}
  .it{grid-template-columns:1fr;gap:8px;padding:12px}
  .dt{grid-auto-flow:column;justify-content:start;gap:7px;padding:3px 12px;border-radius:99px;align-items:baseline;width:fit-content}
  .dt b{font-size:17px}.dt span,.dt i{font-size:12.5px}
- .go{justify-self:start}
+ .go{justify-self:start;margin-top:2px}
+ .shelf{padding-bottom:96px}
+ .wafab{inset-inline-start:auto;inset-inline-end:14px;bottom:16px}
  .about{grid-template-columns:1fr}.about .pt{max-width:230px}
  section.s{padding:30px 0}h2.t{font-size:22px}
  .tb{padding:10px}.tb select{flex:1}
