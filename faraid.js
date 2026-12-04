@@ -93,17 +93,24 @@
     /* الأم (م١٤) */
     if (h.mother) {
       var motherFrac, motherNote;
+      /* زوج/زوجة + أب + أم + أخ أو أخت واحد: النص (م١٤: «والأب فقط») لا يحسمها، فلا يحسبها الحاسب */
+      if (spousePresent && h.father && !hasChild && rawSiblings === 1) {
+        return {
+          ok: false,
+          reason: 'art14-single-sibling',
+          title: 'هذه الحالة لا يحسمها النص.',
+          message: 'نص المادة ١٤ لا يحسم حالة زوج أو زوجة مع الأب والأم وأخ أو أخت واحد، فلا يعطيك الحاسب رقمًا فيها. تحتاج إلى محامٍ يقرأ الأوراق.',
+          details: { heirs: h }
+        };
+      }
       /* شرط ثلث الباقي (العمريتان/الغراء): زوج أو زوجة + أب + أم،
-         ولا فرع وارث، ولا إخوة ولا أخوات إطلاقًا — ولا المحجوبين منهم،
-         لأن م٢٣/٢ «والمحجوب يحجب غيره»: أخ واحد محجوب بالأب يخرجها من ثلث الباقي إلى السدس. */
-      var gharra = spousePresent && h.father && !hasChild && rawSiblings === 0;
+         ولا فرع وارث، ولا اثنان فأكثر من الإخوة والأخوات (ولو كانوا محجوبين، م١٤ وم٢٣):
+         أخ أو أخت واحد لا ينقل الأم إلى السدس. */
+      var gharra = spousePresent && h.father && !hasChild && rawSiblings < 2;
       if (gharra) {
         var spouseFrac = h.husband ? (hasChild ? F(1, 4) : F(1, 2)) : (hasChild ? F(1, 8) : F(1, 4));
         motherFrac = mul(sub(F(1, 1), spouseFrac), F(1, 3));
         motherNote = 'ثلث الباقي بعد فرض الزوج (مسألة الغراء)';
-      } else if (spousePresent && h.father && !hasChild && rawSiblings > 0) {
-        motherFrac = F(1, 6);
-        motherNote = 'السدس لوجود إخوة، ولو كانوا محجوبين بالأب (م٢٣)';
       } else if (hasChild || rawSiblings >= 2) {
         motherFrac = F(1, 6);
         motherNote = hasChild ? 'السدس لوجود الفرع الوارث'
@@ -190,7 +197,7 @@
         if (h.sons) extra.push({ key: 'son', count: h.sons, frac: mul(residue, F(h.sons * 2, parts)), articles: [17, 19], role: 'تعصيب', note: 'للذكر مثل حظ الأنثيين' });
         if (h.daughters) extra.push({ key: 'daughter', count: h.daughters, frac: mul(residue, F(h.daughters, parts)), articles: [19], role: 'تعصيب', note: 'عصبة بالغير مع الابن، للذكر مثل حظ الأنثيين' });
       } else if (h.father) {
-        extra.push({ key: 'father', count: 1, frac: residue, articles: fatherResidue ? [9, 21] : [16, 17], role: 'تعصيب', note: fatherResidue ? 'الباقي تعصيبا مع البنت (م٢١)' : 'الباقي تعصيبا' });
+        extra.push({ key: 'father', count: 1, frac: residue, articles: fatherArticles, role: 'تعصيب', note: (hasChild ? 'الباقي تعصيبا مع البنت (م٢١)' : 'الباقي بعد أصحاب الفروض') });
       } else if (fb > 0) {
         var p2 = fb * 2 + fs;
         extra.push({ key: 'fullBrother', count: fb, frac: mul(residue, F(fb * 2, p2)), articles: [17, 19], role: 'تعصيب', note: 'للذكر مثل حظ الأنثيين' });
