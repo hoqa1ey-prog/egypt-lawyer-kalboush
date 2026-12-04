@@ -8,27 +8,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and verify each PDF
+      - name: Download and verify each PDF by SHA-256
         run: |
           set -euo pipefail
           mkdir -p library/files
           fetch() {
             path="$1"; url="$2"; want="$3"
             echo "fetching $path"
-            curl -fsSL --retry 3 --retry-delay 5 --max-time 240 -A "Mozilla/5.0" -o "$path" "$url"
-            got=$(stat -c%s "$path")
+            curl -fsSL --retry 3 --retry-delay 5 --max-time 300 -A "Mozilla/5.0" -o "$path" "$url"
+            head -c 5 "$path" | grep -q '%PDF' || { echo "NOT A PDF $path" >&2; exit 1; }
+            got=$(sha256sum "$path" | cut -d' ' -f1)
             if [ "$got" != "$want" ]; then
-              echo "SIZE MISMATCH $path: got $got want $want" >&2
+              echo "HASH MISMATCH $path: got $got want $want" >&2
               exit 1
             fi
-            head -c 5 "$path" | grep -q '%PDF' || { echo "NOT A PDF $path" >&2; exit 1; }
-            echo "OK $path $got bytes"
+            echo "OK $path sha256 $got"
           }
-          fetch library/files/constitution-2014-amended-2019.pdf 'https://www.presidency.eg/media/46122/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%AC%D9%85%D9%87%D9%88%D8%B1%D9%8A%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019.pdf' 2051761
-          fetch library/files/civil-code-131-1948.pdf 'https://eta.gov.eg/sites/default/files/2024-10/law-131-1948.pdf' 851387
-          fetch library/files/rent-law-164-2025.pdf 'https://projects.sharkia.gov.eg/legislations/file/171' 157357
-          fetch library/files/labour-law-14-2025.pdf 'https://eta.gov.eg/sites/default/files/2026-03/law.no_.14.of_.2025.pdf' 511205
-          fetch library/files/investment-law-72-2017.pdf 'https://eta.gov.eg/sites/default/files/2024-10/law-72-2017.pdf' 266324
+          fetch library/files/constitution-2014-amended-2019.pdf 'https://web.archive.org/web/20261027150645if_/https://www.presidency.eg/media/46122/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%AC%D9%85%D9%87%D9%88%D8%B1%D9%8A%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-2019.pdf' dc649a48b3ba4fa031be9ae12ace567db52ce12240683cc5be82c6dee753d096
+          fetch library/files/civil-code-131-1948.pdf 'https://web.archive.org/web/20261126063501if_/https://eta.gov.eg/sites/default/files/2024-10/law-131-1948.pdf' 4dacf6a1f9fe56c46ef21d0cf1bfd1e86388d8fb56f9f346fff6aa3c1ba5310c
+          fetch library/files/investment-law-72-2017.pdf 'https://web.archive.org/web/20251213001216if_/https://eta.gov.eg/sites/default/files/2024-10/law-72-2017.pdf' 545ccd4d80510b8d5c16b4401332d3ebcf2aac5292ed7716b7157a058ea45733
       - name: Commit the PDFs
         run: |
           set -euo pipefail
@@ -38,6 +36,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
-            git commit -m "add library pdfs (verified by size)"
+            git commit -m "add library pdfs (sha256 verified)"
             git push
           fi
