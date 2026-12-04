@@ -7,6 +7,10 @@
   function mb(b){return (b/1048576).toFixed(b>1048576*9?0:1).replace(".",".")+" م.ب"}
   function text(x){return [x.title,x.auth,x.year,x.use,x.src,x.note,window.LIB_GROUPS[x.g]].join(" ")}
   function ext(u){return /^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':''}
+  function relHtml(x){
+    if(!x.rel||!x.rel.length)return '';
+    return '<div class="rel"><b>مقالات ذات صلة:</b> '+x.rel.map(function(r){return '<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.t)+'</a>'+(r.g?'<small> (المدونة الثانية)</small>':'')}).join('<span class="sep"> · </span>')+'</div>';
+  }
   function card(x){
     var hosted=!!x.file,href=x.file||x.url;
     var st=hosted?'<span class="pill ok">ملف على الموقع</span>':(x.st==="private"?'<span class="pill pv">موقع خاص</span>':(x.internal?'<span class="pill ok">من موقعنا</span>':'<span class="pill ln">رابط خارجي</span>'));
@@ -14,7 +18,7 @@
     var meta='الجهة: '+esc(x.auth)+(x.year?' · '+esc(x.year):'')+' · المصدر: '+(hosted&&x.srcUrl?'<a href="'+esc(x.srcUrl)+'"'+ext(x.srcUrl)+'>'+esc(x.src)+'</a>':esc(x.src));
     var acts=hosted?'<a class="go" href="'+esc(href)+'" download>تحميل الملف</a><a class="go ghost" href="'+esc(href)+'" target="_blank" rel="noopener">فتح</a>'
       :'<a class="go"'+ext(href)+' href="'+esc(href)+'">'+(/\.pdf(\?|$)/i.test(href)?'فتح الملف':(x.internal?'فتح الرف':'فتح المصدر'))+'</a>'+(x.alt?'<a class="go ghost"'+ext(x.alt.u)+' href="'+esc(x.alt.u)+'">'+esc(x.alt.t)+'</a>':'');
-    return '<li class="lb">'+icon+'<div class="bd"><div class="pillrow">'+st+'</div><h3>'+esc(x.title)+'</h3><p class="use">'+esc(x.use)+'</p><span class="meta">'+meta+'</span>'+(x.note?'<em class="cond">'+esc(x.note)+'</em>':'')+'</div><div class="acts">'+acts+'</div></li>';
+    return '<li class="lb">'+icon+'<div class="bd"><div class="pillrow">'+st+'</div><h3>'+esc(x.title)+'</h3><p class="use">'+esc(x.use)+'</p><span class="meta">'+meta+'</span>'+(x.note?'<em class="cond">'+esc(x.note)+'</em>':'')+relHtml(x)+'</div><div class="acts">'+acts+'</div></li>';
   }
   var items=window.LIB_ITEMS,S={q:"",k:"law",g:""};
   var h=(location.hash||"").replace("#","");if(KINDS.some(function(k){return k[0]===h}))S.k=h;
