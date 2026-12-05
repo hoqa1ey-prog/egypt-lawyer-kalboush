@@ -254,7 +254,9 @@ html.hide-media [data-portrait]{visibility:hidden!important}
   .scene-fb .d1{animation:none!important}
   .searchband{margin-top:-28px}
   .tb{padding:11px}
-  .tb input[type=search]{font-size:16px;padding:10px 13px}
+  .tb .row{flex-wrap:nowrap;gap:8px}
+  .tb input[type=search]{font-size:16px;padding:10px 13px;flex:1 1 auto;min-width:0}
+  .tb select{flex:0 0 auto;font-size:14px;padding:10px 8px;max-width:38%}
   .chips{flex-wrap:wrap;gap:6px;margin-top:9px}
   .chip{font-size:12px;padding:3px 10px}
   .chip small{font-size:10px;margin-inline-start:3px}
