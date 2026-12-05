@@ -281,10 +281,10 @@ html.hide-media [data-portrait]{visibility:hidden!important}
   .lb .fi{display:none}
   .acts{grid-auto-flow:column;justify-content:start;gap:8px}
   .rtab{min-width:520px}
-}
   .grid.brgrid{grid-template-columns:repeat(2,1fr);gap:8px}
   .brgrid .card{padding:10px 12px}
   .brgrid .card h3{font-size:16px;margin:0 0 2px}
   .brgrid .card p{font-size:11.5px;color:var(--mut)}
+}
 @media(max-width:380px){.brand b{font-size:15.5px}.hero h1{font-size:27px}}
 @media print{.hd,.wafab,.scene,.searchband .chips{display:none}body{background:#fff}}
