@@ -1,5 +1,5 @@
 /* رفوف المكتبة. كل بند له رابط لنص أو مصدر قرأته. الترتيب من الأحدث. */
-window.LIB_UPDATED = "2026-12-04";
+window.LIB_UPDATED = "2026-12-05";
 window.TAGS = {
   criminal: "جنائي", civil: "مدني", labour: "عمل", family: "أسرة",
   rent: "إيجارات", contracts: "عقود وبيع", commercial: "تجاري وضرائب", procedure: "إجراءات"
