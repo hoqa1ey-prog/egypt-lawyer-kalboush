@@ -85,6 +85,7 @@ body.has3d .scene-fb{display:none}
 .chip small{opacity:.6;margin-inline-start:4px;font-size:11px}
 .chip[data-tag=""][aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--ink);font-weight:600}
 .chips .divider{width:1px;height:20px;background:var(--line);margin:0 4px}
+.chbreak{width:1px;height:20px;background:var(--line);margin:0 4px;flex:0 0 auto}
 .cnt{font-size:13px;color:var(--mut);margin:12px 2px 4px}
 .rs{background:none;border:0;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:0}
 .shelf{list-style:none;margin:0;padding:0 0 20px}
@@ -254,9 +255,10 @@ html.hide-media [data-portrait]{visibility:hidden!important}
   .searchband{margin-top:-28px}
   .tb{padding:11px}
   .tb input[type=search]{font-size:16px;padding:10px 13px}
-  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;margin-inline:-4px;padding-inline:4px;-webkit-overflow-scrolling:touch}
-  .chips{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
-  .chips::-webkit-scrollbar{display:none}
+  .chips{flex-wrap:wrap;gap:6px;margin-top:9px}
+  .chip{font-size:12px;padding:3px 10px}
+  .chip small{font-size:10px;margin-inline-start:3px}
+  .chbreak{flex:0 0 100%;width:auto;height:0;margin:0;background:none}
   .yr{top:54px;font-size:14px;padding-top:12px}
   .it{grid-template-columns:1fr;gap:8px;padding:14px 2px}
   .dt{grid-auto-flow:column;justify-content:start;align-items:baseline;gap:7px;padding:2px 11px;width:fit-content;border-radius:99px}
@@ -266,7 +268,8 @@ html.hide-media [data-portrait]{visibility:hidden!important}
   .bd h3 small{display:block;margin:2px 0 0}
   .go{justify-self:start}
   .shelf{padding-bottom:40px}
-  .wafab{inset-inline-start:auto;inset-inline-end:14px;bottom:14px}
+  .wafab{inset-inline-start:auto;inset-inline-end:14px;bottom:14px;font-size:13px;padding:8px 14px}
+  body[data-page="index"] .wafab,body[data-page="laws"] .wafab,body[data-page="rulings"] .wafab,body[data-page="library"] .wafab,body[data-page="inherit"] .wafab{display:none}
   section.s{padding:32px 0}
   h2.t{font-size:24px}
   .pg h1,.libhero h1{font-size:28px}
