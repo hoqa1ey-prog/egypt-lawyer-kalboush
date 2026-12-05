@@ -94,7 +94,7 @@
       h += '<button class="chip" type="button" data-kind="" aria-pressed="' + (state.kind === "" ) + '">الكل<small>' + ALL.length + "</small></button>";
       h += '<button class="chip" type="button" data-kind="law" aria-pressed="' + (state.kind === "law") + '">تشريعات<small>' + LAWS.length + "</small></button>";
       h += '<button class="chip" type="button" data-kind="ruling" aria-pressed="' + (state.kind === "ruling") + '">أحكام نقض<small>' + RULINGS.length + "</small></button>";
-      h += '<span class="divider" aria-hidden="true"></span>';
+      h += '<span class="chbreak" aria-hidden="true"></span>';
     }
     var counts = {};
     ALL.forEach(function (x) { (x.tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
