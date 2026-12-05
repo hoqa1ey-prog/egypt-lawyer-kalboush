@@ -85,6 +85,10 @@
     yrEl.value = state.yr;
   }
   if (qEl) qEl.value = state.q;
+  if (qEl && window.innerWidth < 560) {
+    var shortPh = { index: "ابحث برقم أو كلمة", laws: "ابحث برقم أو موضوع", rulings: "ابحث برقم أو موضوع" }[document.body.getAttribute("data-page")];
+    if (shortPh) qEl.placeholder = shortPh;
+  }
 
   /* chips */
   function buildChips() {
