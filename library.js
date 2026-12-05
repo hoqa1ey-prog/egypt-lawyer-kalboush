@@ -9,7 +9,7 @@
   function ext(u){return /^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':''}
   function relHtml(x){
     if(!x.rel||!x.rel.length)return '';
-    return '<div class="rel"><b>مقالات ذات صلة:</b> '+x.rel.map(function(r){return '<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.t)+'</a>'+(r.g?'<small> (المدونة الثانية)</small>':'')}).join('<span class="sep"> · </span>')+'</div>';
+    return '<div class="rel"><b>مقالات ذات صلة:</b> '+x.rel.map(function(r){return '<a href="'+esc(r.u)+'" target="_blank" rel="noopener">'+esc(r.t)+'</a>'}).join('<span class="sep"> · </span>')+'</div>';
   }
   function card(x){
     var hosted=!!x.file,href=x.file||x.url;
