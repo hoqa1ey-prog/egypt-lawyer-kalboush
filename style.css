@@ -255,6 +255,7 @@ html.hide-media [data-portrait]{visibility:hidden!important}
   .tb{padding:11px}
   .tb input[type=search]{font-size:16px;padding:10px 13px}
   .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;margin-inline:-4px;padding-inline:4px;-webkit-overflow-scrolling:touch}
+  .chips{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
   .chips::-webkit-scrollbar{display:none}
   .yr{top:54px;font-size:14px;padding-top:12px}
   .it{grid-template-columns:1fr;gap:8px;padding:14px 2px}
