@@ -248,6 +248,8 @@ html.hide-media [data-portrait]{visibility:hidden!important}
   .scene-fb{width:min(230px,64%);aspect-ratio:auto;height:210px}
   .scene-fb .doc{padding:12px 14px}
   .scene-fb .doc b{font-size:16px}
+  .scene-fb .d1{transform:rotate(-5deg) translate3d(16px,-24px,20px)}
+  .scene-fb .d2{transform:rotate(6deg) translate3d(-18px,54px,-30px)}
   .searchband{margin-top:-28px}
   .tb{padding:11px}
   .tb input[type=search]{font-size:16px;padding:10px 13px}
