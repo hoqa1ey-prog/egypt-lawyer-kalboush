@@ -250,6 +250,7 @@ html.hide-media [data-portrait]{visibility:hidden!important}
   .scene-fb .doc b{font-size:16px}
   .scene-fb .d1{transform:rotate(-5deg) translate3d(16px,-24px,20px)}
   .scene-fb .d2{transform:rotate(6deg) translate3d(-18px,54px,-30px)}
+  .scene-fb .d1{animation:none!important}
   .searchband{margin-top:-28px}
   .tb{padding:11px}
   .tb input[type=search]{font-size:16px;padding:10px 13px}
